@@ -33,3 +33,7 @@ artifacts/
 # Foundry dependencies (installed by contracts/script/setup.sh) and local deployments
 contracts/lib/
 contracts/deployments/31337.json
+
+.vercel
+.env*
+!.env.example

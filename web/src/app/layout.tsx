@@ -14,8 +14,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Vaultline",
-  description: "Borrow stablecoins against tokenized fund shares on Avalanche",
+  title: "Vaultline: borrow TL against your gold",
+  description: "A bank-run TL credit line against household gold, money-market fund shares and AVAX, on Avalanche.",
 };
 
 export default function RootLayout({

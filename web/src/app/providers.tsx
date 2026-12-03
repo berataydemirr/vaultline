@@ -7,14 +7,15 @@ import { WagmiProvider } from "wagmi";
 import { avalancheFuji } from "wagmi/chains";
 import { useState, type ReactNode } from "react";
 import { config } from "@/lib/chain";
+import { TxProvider } from "@/lib/tx";
 
 export function Providers({ children }: { children: ReactNode }) {
   const [queryClient] = useState(() => new QueryClient());
   return (
     <WagmiProvider config={config}>
       <QueryClientProvider client={queryClient}>
-        <RainbowKitProvider initialChain={avalancheFuji} theme={darkTheme({ accentColor: "#e84142" })}>
-          {children}
+        <RainbowKitProvider initialChain={avalancheFuji} locale="en-US" theme={darkTheme({ accentColor: "#e84142" })}>
+          <TxProvider>{children}</TxProvider>
         </RainbowKitProvider>
       </QueryClientProvider>
     </WagmiProvider>

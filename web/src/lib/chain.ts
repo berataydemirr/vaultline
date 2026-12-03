@@ -34,13 +34,18 @@ export const config = createConfig({
 
 export type Deployment = {
   chainId: number;
-  pool: Address;
+  deployer: Address;
+  tl: Address;
+  gold: Address;
   fund: Address;
+  goldOracle: Address;
   navOracle: Address;
-  usdc: Address;
+  usdTryOracle: Address;
+  avaxTryOracle: Address;
   wavax: Address;
   avaxUsdFeed: Address;
-  deployer: Address;
+  pool: Address;
+  deployTxs?: Record<string, { contract: string; hash: string }>;
 };
 
 export function getDeployment(chainId: number): Deployment | undefined {
