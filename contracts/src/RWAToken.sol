@@ -81,8 +81,10 @@ contract RWAToken is ERC20, AccessControl {
 
     // ------------------------------------------------------------ transfer hook
 
+    /// @dev Mint and burn are issuer-only, so they skip the check on the zero-address side; this lets
+    ///      the issuer force-redeem shares from a holder whose KYC was revoked.
     function _update(address from, address to, uint256 value) internal override {
-        if (from != address(0) && !isAllowed[from]) revert NotAllowed(from);
+        if (from != address(0) && to != address(0) && !isAllowed[from]) revert NotAllowed(from);
         if (to != address(0) && !isAllowed[to]) revert NotAllowed(to);
         super._update(from, to, value);
     }
