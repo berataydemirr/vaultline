@@ -1,243 +1,160 @@
-<!--
-╔══════════════════════════════════════════════════════════════════════════╗
-  DEFI HACKATHON TEMPLATE · 4Vision × Team1 Türkiye · Avalanche
+# TODO: Project name (working name: Vaultline)
 
-  How to use it:
-  1. Fork https://github.com/Zireaelst/defi-hackathon-template (fork, do not
-     "Use this template": the jury links your project to the event through
-     the fork). Rename the fork to your project's name if you like.
-  2. Build your project in the fork from kickoff, 2 Dec 2026 19:00 Istanbul.
-     No code from before kickoff and no existing projects; the oldest
-     project commit and every deployment must be after kickoff.
-  3. Fill in every section of this README and hackathon.json. Replace each
-     "TODO" with real content. A section that does not apply gets "N/A" plus
-     one line saying why.
-  4. Before you submit: no "TODO" may be left in this file, and every
-     contract and transaction you list must be found on chain. Check with:
-       node scripts/check-submission.mjs
-  5. Delete this comment block and the participant notice below.
-
-  The jury reads this README first and often only this README. If something
-  is not written here, assume the jury will not know it.
-  A filled-in example lives in docs/EXAMPLE_README.md.
-╚══════════════════════════════════════════════════════════════════════════╝
--->
-
-> [!IMPORTANT]
-> **Participant?** Fork this repo, build your project in the fork and fill in this README and `hackathon.json`. Full instructions are in [docs/PARTICIPANT_GUIDE.md](docs/PARTICIPANT_GUIDE.md), the rules are in [HACKATHON.md](https://avax-defi-hackathon.vercel.app/HACKATHON.md), and a filled-in example is in [docs/EXAMPLE_README.md](docs/EXAMPLE_README.md). Delete this notice when you start.
-
-# TODO: Project name
-
-**TODO: One sentence that says what the project does and for whom.**
-
-<!-- Optional: a logo or a hero screenshot. Put images in docs/assets/. -->
-<!-- ![Screenshot](docs/assets/hero.png) -->
+**TODO: One sentence that says what the project does and for whom. Draft: "Treasury teams borrow stablecoins against their tokenized fund shares on Avalanche without selling them."**
 
 ---
 
 ## 1. At a glance
 
-<!-- The jury reads this table first. Every row is required unless it says optional. Use full URLs. -->
-
 | | |
 |---|---|
 | **Event** | DeFi Hackathon · 4Vision × Team1 Türkiye · 2–5 Dec 2026 · Arkhaus İstanbul |
-| **Challenge / track** | TODO: Trading & Liquidity / Lending & Yield / Payments & Stablecoins / DeFi Infrastructure & Risk / Real-World Assets / Tokenization |
-| **Short description** | TODO: 2 to 3 sentences. The problem, what you built, why it matters. |
-| **Repository** | TODO: URL of this fork |
-| **Live demo** | TODO: URL of the deployed frontend that talks to your contracts (required; Vercel or similar, not localhost, not a tunnel) |
-| **Demo video** | TODO: 2.5 minutes at most (YouTube, Loom, Drive with public access) |
-| **Pitch deck** | TODO: link with public access, or "N/A" (optional) |
-| **Network** | TODO: Avalanche Fuji (43113) / Avalanche C-Chain (43114) / own Avalanche L1 (name, chain ID) |
-| **L1 bonus claimed** | TODO: Yes / No. If yes, fill in section 3.3 |
-| **Tech stack** | TODO: one line, e.g. Solidity, Foundry, Next.js, viem, Chainlink |
-| **Team** | TODO: names, linked to the [Team](#14-team) section |
-| **Status** | TODO: Working end to end / Partially working / Prototype with mocked parts |
+| **Challenge / track** | TODO: confirm. Proposed: Real-World Assets, Lending & Yield |
+| **Short description** | Holders of tokenized money-market fund shares cannot get cash without selling. Vaultline is a lending market on Avalanche where those shares are collateral for stablecoin loans, and the issuer's allowlist still applies to every holder, including liquidators. |
+| **Repository** | https://github.com/berataydemirr/vaultline |
+| **Live demo** | TODO: Vercel URL after the first deploy |
+| **Demo video** | TODO: 2.5 minutes at most |
+| **Pitch deck** | TODO: link or "N/A" |
+| **Network** | Avalanche Fuji (43113) |
+| **L1 bonus claimed** | No (an issuer L1 is a stretch goal, decided on 4 Dec; see docs/PLAN.md) |
+| **Tech stack** | Solidity 0.8.28, Foundry, OpenZeppelin 5.1, Chainlink Data Feeds, Next.js 15, wagmi, viem, RainbowKit |
+| **Team** | TODO: see [Team](#14-team) |
+| **Status** | Contracts and tests done and run end to end on a local chain; Fuji deployment and live frontend pending |
 
 ## 2. Event partner technologies
 
-<!--
-Avalanche is the partner of this event, and Avalanche Integration is 20% of
-the score. Describe the feature that relies on it, not just "we deployed on
-Avalanche". A project that would work the same on any EVM chain scores in the
-middle; that is fine if it is true. DT Cloud and Boundless support the event;
-list them if you used them.
--->
-
 **Partner(s) of this event:** Avalanche (main). DT Cloud and Boundless (supporters).
 
-**Did you use the partner's products?** TODO: Yes / No. If no, one line on why.
+**Did you use the partner's products?** Yes: Avalanche C-Chain (Fuji), the Chainlink AVAX/USD feed on Fuji, and the Avalanche MCP server during development. DT Cloud and Boundless are not used.
 
-**What Avalanche does in this product:** TODO: the feature that relies on it.
+**What Avalanche does in this product:** The lending pool, the permissioned fund share and the NAV oracle run on Avalanche C-Chain, where most tokenized fund assets in the Avalanche ecosystem are issued. WAVAX collateral is priced by the Chainlink AVAX/USD feed on Fuji (`0x5498BB86BC934c8D34FDA08E81D444153d0D06aD`).
 
-**What you would lose on another EVM chain:** TODO: one or two concrete points, or "Nothing specific; we chose it because …".
+**What you would lose on another EVM chain:** The contracts are standard EVM. What is specific to Avalanche is where the collateral lives (tokenized funds such as BUIDL and Securitize issuances are on C-Chain) and sub-two-second deterministic finality, which keeps the window between a NAV drop and a settled liquidation short.
 
 | Partner | Product | What it does in your project | How central is it? |
 |---|---|---|---|
-| Avalanche | TODO: e.g. C-Chain, own L1, ICM, ICTT, Builder Console, Avalanche MCP | TODO: the feature that relies on it | TODO: Core (the project does not work without it) / Supporting / Minor |
-| TODO | TODO | TODO | TODO |
+| Avalanche | C-Chain (Fuji) | Hosts the pool, the fund share, the NAV oracle and the test stablecoin | Core |
+| Avalanche | Chainlink AVAX/USD feed on Fuji | Prices WAVAX collateral | Supporting |
+| Avalanche | Avalanche MCP server | Docs and chain lookups while building | Minor |
 
-**Bonus tasks attempted:** TODO: "L1 bonus" (details in section 3.3), or "None".
+**Bonus tasks attempted:** None so far.
 
 ## 3. Onchain deployments
-
-<!--
-Every contract the product uses and every transaction the demo shows, also
-listed in hackathon.json. scripts/check-submission.mjs checks each address for
-code, each deploy transaction for its date, each demo transaction for success,
-and the explorer for verified source. If your project deploys nothing, write
-"N/A" and one line on why (expect a low Avalanche Integration score).
--->
 
 ### 3.1 Contracts
 
 | Network | Contract / purpose | Address | Explorer link | Verified source |
 |---|---|---|---|---|
-| TODO: e.g. Avalanche Fuji | TODO | `0x…` | TODO | TODO: Yes / No |
+| TODO: Avalanche Fuji | TODO: filled after the first Fuji deploy | `0x…` | TODO | TODO |
 
 ### 3.2 Transactions the demo shows
 
 | What happens | Network | Explorer link |
 |---|---|---|
-| TODO: e.g. user deposits 100 USDC into the vault | TODO | TODO |
+| TODO: filled after the demo flow runs on Fuji | TODO | TODO |
 
 ### 3.3 Own Avalanche L1
 
-<!-- Only if you claim the L1 bonus. Otherwise write "N/A: we run on C-Chain." -->
-
-| | |
-|---|---|
-| **Name / chain ID** | TODO |
-| **RPC URL** | TODO: must stay reachable through judging |
-| **Explorer** | TODO |
-| **Gas token, validators, allowlists** | TODO |
-| **Why not C-Chain** | TODO: the technical reason (own gas token, permissioned access, compliance, fee model, custom VM) |
+N/A: we run on C-Chain. An issuer L1 connected over ICTT is a stretch goal (docs/PLAN.md, layer C).
 
 ## 4. Built at the event
 
-<!--
-The project starts at kickoff (2 Dec 2026, 19:00 Istanbul). Code written
-before kickoff and existing projects are not accepted; the oldest project
-commit and every deployment must be after kickoff, and the judge tool checks.
-An idea you had earlier is fine. Open-source libraries, frameworks and
-starter kits are fine; list them. AI use is unlimited; say how you used it.
--->
-
-- **First commit of the project:** TODO: date and time, with timezone (after kickoff)
-- **Open-source libraries / starter kits:** TODO: name and link, e.g. OpenZeppelin, `forge init`, `create-next-app`. Or "None".
-- **How you used AI:** TODO: which tools (e.g. Claude Code with the Avalanche MCP server, Cursor, Codex) and what for (contracts, tests, frontend, docs, debugging).
+- **First commit of the project:** 2026-12-03 (Istanbul, UTC+3), after kickoff. TODO: exact time from `git log --reverse` once final.
+- **Before kickoff:** On 1 Dec the team wrote a prep prototype of the same idea in a separate local folder. It was never pushed, is not in this repository, and no code was copied from it; the contracts and frontend here were written again after kickoff.
+- **Open-source libraries / starter kits:** [OpenZeppelin Contracts 5.1](https://github.com/OpenZeppelin/openzeppelin-contracts), [Chainlink contracts](https://github.com/smartcontractkit/chainlink-brownie-contracts) (interfaces only), [forge-std](https://github.com/foundry-rs/forge-std) and `forge init`, `create-next-app`, [wagmi](https://wagmi.sh), [viem](https://viem.sh), [RainbowKit](https://rainbowkit.com).
+- **How you used AI:** TODO: confirm. So far: Claude Code with the Avalanche MCP server for contracts, tests, deploy scripts, frontend and docs.
 
 ---
 
 ## 5. Problem
 
-TODO: Who has this problem, how they deal with it today, and why that is not good enough. Concrete beats general: one real scenario is better than three abstract claims.
+A fintech treasury or crypto fund holds part of its cash in a tokenized money-market fund on Avalanche to earn the T-bill yield. When it needs dollars for a week, today it has two options: redeem the shares through the issuer (a cut-off time, often T+1 settlement, and the yield is lost), or sell them on a thin secondary market. Mainstream lending markets list only a few large RWA tokens and do not enforce the issuer's transfer rules, so a smaller fund's shares cannot be borrowed against at all. Avalanche holds about $1.7B of tokenized real-world assets but about $426M of DeFi TVL (DefiLlama, late Nov 2026): the assets are on chain but not usable as collateral.
 
 ## 6. Solution
 
-TODO: What you built and how it solves the problem. Describe the user's path through the product step by step.
+1. The issuer allowlists the holder (KYC). On testnet the holder self-onboards and receives demo fund shares.
+2. The holder posts fund shares to the pool. The share token checks the allowlist on every transfer, so the pool itself must be allowlisted.
+3. The holder borrows tUSDC up to 85% of the shares' value, priced by the fund's NAV oracle. Lenders who supplied tUSDC earn the interest.
+4. If the NAV falls and the health factor drops below 1, an allowlisted liquidator repays up to half the debt and receives shares at a 3% discount. A wallet that is not on the allowlist cannot liquidate, because it cannot receive the shares.
 
-1. TODO: The user does …
-2. TODO: The contract / system does …
-3. TODO: The result is …
+**What makes it different:** The issuer's compliance rule travels with the collateral, including into liquidations, so a fund can open a credit line for its own shares without a governance listing.
 
-**What makes it different:** TODO: one or two points that set this apart from existing protocols.
-
-**Business model:** TODO: who pays, for what, how much.
+**Business model:** A 10% reserve factor on borrower interest goes to the protocol (implemented in `LendingPool`). Later: a listing and integration fee paid by issuers who want a credit line for their fund.
 
 ## 7. Demo
 
-<!-- Screenshots or GIFs of the real product. Put the files in docs/assets/. -->
+TODO: screenshots once the frontend panels are done.
 
-TODO: Screenshots of the key screens.
-
-<!-- ![Main screen](docs/assets/screenshot-1.png) -->
-
-**How to try it:** TODO: "do X - see Y" steps a judge can finish in under two minutes, plus any test wallet, faucet link or sample input they need. Never put real secrets or private keys here.
+**How to try it:** TODO: after the Fuji deploy and Vercel link: connect a Fuji wallet, click Onboard, post tMMF, borrow, see the transaction on Snowtrace.
 
 ## 8. Architecture
 
-<!--
-Edit the diagram below (GitHub renders Mermaid). Show the real components
-and the real data flow: frontend, wallet, contracts, oracles, backend or
-indexer, AI model calls, other protocols.
--->
-
 ```mermaid
 flowchart LR
-    User([User]) --> Frontend[TODO: Frontend]
-    Frontend --> Wallet[TODO: Wallet]
-    Wallet --> Contracts[(TODO: Contracts on Fuji / L1)]
-    Contracts --> Oracle[TODO: Oracle / price feed]
-    Frontend --> Backend[TODO: Backend / indexer, if any]
+    User([Holder / lender / liquidator]) --> Frontend[Next.js frontend]
+    Frontend --> Wallet[Core / MetaMask]
+    Wallet --> Pool[(LendingPool<br/>ERC-4626 + borrowing)]
+    Pool <--> Fund[RWAToken tMMF<br/>allowlist on every transfer]
+    Pool <--> USDC[TestUSDC]
+    Pool <--> WAVAX[WAVAX]
+    Pool --> NAV[NavOracle<br/>fund NAV]
+    Pool --> CL[Chainlink AVAX/USD]
+    Frontend -. reads .-> Pool
 ```
 
 **Components**
 
 | Component | Responsibility | Tech |
 |---|---|---|
-| TODO | TODO | TODO |
+| `LendingPool` | Lender vault (ERC-4626), collateral accounting, borrowing, interest, liquidation | Solidity, OpenZeppelin |
+| `RWAToken` | Tokenized fund share; both sides of every transfer must be allowlisted; issuer mint/burn | Solidity, OpenZeppelin AccessControl |
+| `NavOracle` | NAV per share published by the fund administrator; same interface as a Chainlink feed | Solidity, Chainlink AggregatorV3Interface |
+| `TestUSDC` | 6-decimal test stablecoin with an hourly faucet | Solidity |
+| Frontend | Wallet connection, live market data, actions | Next.js, wagmi, viem, RainbowKit |
 
-**Key flows:** TODO: walk through the most important transaction end to end, e.g. "When the user deposits, the vault reads the price from X, mints shares and …"
+**Key flows:** On `borrow`, the pool accrues interest into the borrow index, records the debt as scaled units, prices every collateral the user posted through its oracle (rejecting prices older than the configured age), checks debt ≤ Σ value × LTV, then transfers tUSDC. On `liquidate`, it checks the health factor (Σ value × liquidation threshold ÷ debt) is below 1, caps the repayment at the close factor and at the collateral available, takes the stablecoin from the liquidator and sends the collateral plus bonus.
 
-**Design decisions:** TODO: the two or three choices that shaped the system and why you made them.
+**Design decisions:** (1) Debt is stored as scaled units against a borrow index (the Aave/Compound pattern), so interest needs no per-user updates. (2) Every price goes through `AggregatorV3Interface`, so the NAV oracle can be replaced by a Chainlink NAV feed without changing the pool. (3) Compliance lives in the token, not the pool, as with real security tokens.
 
 ### 8.1 Security and risks
 
-<!--
-Technical Execution & Security is 25% of the score. For each risk: does it
-apply, how is it handled, which test covers it. "N/A" plus a reason is a
-valid answer; an empty row is not.
--->
-
 | Risk | Applies? | How it is handled | Test |
 |---|---|---|---|
-| Reentrancy | TODO | TODO | TODO |
-| Oracle manipulation / stale prices | TODO | TODO | TODO |
-| Liquidation / insolvency / bad debt | TODO | TODO | TODO |
-| Access control (admin, upgrade, pause) | TODO | TODO | TODO |
-| Decimals and rounding | TODO | TODO | TODO |
-| Front-running / MEV | TODO | TODO | TODO |
-| First-depositor / share inflation (vaults) | TODO | TODO | TODO |
+| Reentrancy | Yes | `nonReentrant` on every external function that moves tokens; state is written before transfers | Covered by the flow tests in `LendingPool.t.sol` |
+| Oracle manipulation / stale prices | Yes | Prices only from oracles (no DEX spot price); per-collateral max price age; non-positive answers rejected | `test_Borrow_RevertsOnStalePrice` |
+| Liquidation / insolvency / bad debt | Yes | Health factor, 50% close factor, liquidation threshold × (1 + bonus) < 100% enforced at listing; if collateral runs out, all of it is seized and the remaining debt stays recorded | `test_Liquidate_AfterNavDrop`, `test_Liquidate_SeizesAllWhenCollateralShort`, `test_RiskConfig_RejectsUnsafeParameters` |
+| Access control (admin, upgrade, pause) | Yes | Roles (`RISK_ROLE`, `PAUSER_ROLE`, admin); no upgradeability; pause blocks deposits, borrows and liquidations but never repayments or withdrawals | `test_RiskConfig_OnlyRiskRole`, `test_WithdrawReserves_OnlyAdmin`, `test_Repay_WorksWhilePaused` |
+| Decimals and rounding | Yes | All USD math in 18 decimals with `Math.mulDiv`; debt rounds up, repayment burn rounds down (in favour of the pool) | `testFuzz_RepayNeverLeavesDustAfterFullRepay` |
+| Front-running / MEV | Partly | Liquidations are open to any allowlisted address, so racing is possible but only among KYC'd parties; NAV updates are pushed by the administrator | N/A: no ordering-dependent pricing to test |
+| First-depositor / share inflation (vaults) | Yes | ERC-4626 virtual offset of 12 decimals | `test_FirstDepositorDonationAttack_IsUnprofitable` |
 
-**Static analysis:** TODO: e.g. `slither .` results, or "Not run".
+**Static analysis:** Not run yet.
 
 ## 9. Tech stack
 
 | Layer | Technology | Why this choice |
 |---|---|---|
-| Contracts | TODO: e.g. Solidity, Foundry, OpenZeppelin | TODO |
-| Frontend | TODO | TODO |
-| Backend / indexing | TODO | TODO |
-| Oracles / data | TODO | TODO |
-| AI / ML | TODO: model, provider, framework, or "N/A" | TODO |
-| Blockchain | TODO: network, language, tooling | TODO |
+| Contracts | Solidity 0.8.28, Foundry, OpenZeppelin 5.1 | Fast test loop with fuzzing; audited ERC-20, ERC-4626 and access control |
+| Frontend | Next.js 15, wagmi 2, viem 2, RainbowKit 2 | Standard typed EVM stack; Core wallet supported |
+| Backend / indexing | N/A | The frontend reads the pool directly; `getBorrowers()` replaces an indexer at this size |
+| Oracles / data | Chainlink AVAX/USD (Fuji); `NavOracle` for fund NAV | Real feed where one exists on Fuji; NAV has no public Fuji feed |
+| AI / ML | N/A | The product has no AI component |
+| Blockchain | Avalanche Fuji C-Chain | Where tokenized funds on Avalanche live; fast finality |
 
 ## 10. AI and agents
 
-<!-- If your project has no AI component, write "N/A". -->
-
-- **Model(s) and provider:** TODO
-- **What the AI decides on its own:** TODO: which decisions the agent takes without a human, and which still need one.
-- **Tools / onchain actions available to the agent:** TODO, with their limits (spending caps, allowlists, session keys).
-- **Agent loop:** TODO: how it observes, decides and acts, and how often.
-- **Guardrails:** TODO: limits, validations, human approval steps, what happens when the model is wrong.
+N/A: the product has no AI component. AI use during development is listed in section 4.
 
 ## 11. Getting started
 
-<!--
-Never put real API keys, private keys, seed phrases or passwords anywhere in
-this repo. Name the services someone needs an account for; they bring their own.
--->
-
-**Prerequisites:** TODO: runtimes and versions (e.g. Node.js 22+, Foundry), and a wallet with Fuji test AVAX from https://build.avax.network/console/primary-network/faucet.
+**Prerequisites:** Node.js 20+, Foundry, Git Bash on Windows, and a wallet with Fuji test AVAX from https://build.avax.network/console/primary-network/faucet. Full walkthrough: [docs/SETUP.md](docs/SETUP.md).
 
 ```bash
-git clone TODO: your repo URL
-cd TODO: repo folder
-cp .env.example .env   # then add your own keys
-TODO: install command
-TODO: run command
+git clone https://github.com/berataydemirr/vaultline.git
+cd vaultline
+cp .env.example .env          # then add your own Fuji-only keys
+cd contracts && ./script/setup.sh && forge test && cd ..
+cd web && npm install && npm run dev
 ```
 
 **Environment variables:** variable names and what they are for. Values stay in your own `.env`, which is never committed.
@@ -245,33 +162,42 @@ TODO: run command
 | Variable | Required | What it is for |
 |---|---|---|
 | `FUJI_RPC_URL` | Yes | Fuji RPC endpoint |
-| `PRIVATE_KEY` | Only to deploy | Fuji-only deployer key |
-| TODO | Yes / No | TODO |
+| `PRIVATE_KEY` | Only to deploy | Fuji-only deployer key (admin, NAV publisher, demo liquidator) |
+| `BORROWER_KEY` | Only for the CLI demo | Fuji-only key used as the demo borrower |
+| `NEXT_PUBLIC_FUJI_RPC_URL` | No | RPC the frontend reads from (`web/.env.local`) |
+| `NEXT_PUBLIC_WC_PROJECT_ID` | No | WalletConnect id for mobile wallets |
+| `NEXT_PUBLIC_ENABLE_LOCAL` | No | Shows the local anvil chain in development |
 
-**Tests:** TODO: how to run them and what they cover, e.g. `forge test` → every function that moves funds.
+**Tests:** `cd contracts && forge test` runs 49 tests, including fuzz tests: every function that moves funds (deposit, withdraw, redeem, post and withdraw collateral, borrow, repay, liquidate, withdraw reserves, faucet, onboarding, transfers) with its failure paths.
 
 ## 12. Project structure
 
 ```text
-TODO: a short tree of the important folders and files, e.g.
 .
-├── contracts/      Solidity contracts, tests and deploy scripts
-├── app/            frontend
-├── hackathon.json  facts for the jury and the judge tool
-└── docs/           diagrams and screenshots
+├── contracts/          Foundry project
+│   ├── src/            LendingPool, RWAToken, NavOracle, TestUSDC
+│   ├── test/           unit, failure-path and fuzz tests
+│   └── script/         Deploy.s.sol, deploy.sh, demo-flow.sh, setup.sh
+├── web/                Next.js frontend (src/generated is written by scripts/sync-web.mjs)
+├── scripts/            check-submission.mjs (template), sync-web.mjs
+├── docs/               PLAN.md, SETUP.md, template guides
+└── hackathon.json      facts for the jury and the judge tool
 ```
 
 ## 13. What works, what does not
 
-<!-- We want a real, live product. Mock data only for a feature that cannot run live yet, and always declared here and in hackathon.json → mocked. Claiming mocked parts as real costs more than declaring them. -->
-
 | Feature | Status | Notes |
 |---|---|---|
-| TODO | ✅ Working / 🟡 Partial / 🧪 Mocked / ❌ Not started | TODO |
+| Lender vault, borrowing, interest, liquidation | 🟡 Partial | Done and tested; runs end to end on a local chain; not yet on Fuji |
+| Allowlist enforcement incl. liquidators | 🟡 Partial | Done and tested; not yet on Fuji |
+| WAVAX collateral with Chainlink price | 🟡 Partial | Wired to the live Fuji feed in the deploy script; not yet deployed |
+| Frontend | 🟡 Partial | Wallet connection and live market view; action panels in progress |
+| tUSDC stablecoin | 🧪 Mocked | Test token with a faucet; on mainnet this would be USDC |
+| tMMF fund share and its NAV | 🧪 Mocked | A real fund cannot be issued at a hackathon; the NAV is published by the deployer instead of a fund administrator or Chainlink NAV feed |
 
-**Known limitations:** TODO
+**Known limitations:** The borrowed stablecoin is valued at exactly $1. Bad debt is recorded but not socialised. The NAV oracle has a single publisher.
 
-**Next steps:** TODO: what you would build in the next 3 months, and what you need for it.
+**Next steps:** TODO: confirm. Proposed: a pilot with one fund issuer on Fuji, an issuer L1 with ICTT bridging, a Chainlink NAV feed, and a Team1 grant application.
 
 ## 14. Team
 
@@ -279,22 +205,15 @@ TODO: a short tree of the important folders and files, e.g.
 |---|---|---|---|
 | TODO | TODO | TODO | TODO |
 
-**After the hackathon:** TODO: will you keep building, and how much time can the team give it?
+**After the hackathon:** TODO
 
 ## 15. Anything else
 
-<!--
-Free space. Anything the jury should know that did not fit above: user
-interviews, research, market size, extra demos, lessons learned, answers to
-the questions judges usually ask (HACKATHON.md, Procedure step 6). Use
-whatever format you like, or delete the section.
--->
-
-TODO: or delete this section.
+TODO: answers to the judges' questions (HACKATHON.md, Procedure step 6), or delete this section.
 
 ## 16. License
 
-TODO: e.g. MIT, see [LICENSE](LICENSE). The template ships with MIT; change it if you need to.
+MIT, see [LICENSE](LICENSE).
 
 ---
 

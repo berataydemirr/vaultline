@@ -4,13 +4,19 @@
   "project": {
     "name": "TODO",
     "oneLiner": "TODO: one sentence, what it does and for whom",
-    "tracks": ["TODO: trading | lending | payments | infra | rwa | tokenization"]
+    "tracks": [
+      "TODO: trading | lending | payments | infra | rwa | tokenization"
+    ]
   },
   "team": [
-    { "name": "TODO", "github": "TODO", "role": "TODO" }
+    {
+      "name": "TODO",
+      "github": "TODO",
+      "role": "TODO"
+    }
   ],
   "links": {
-    "repository": "TODO: https://github.com/you/your-fork",
+    "repository": "https://github.com/berataydemirr/vaultline",
     "demoVideo": "TODO: public link, 2.5 minutes at most",
     "liveDemo": "TODO: deployed frontend URL (Vercel or similar)",
     "pitchDeck": ""
@@ -29,8 +35,16 @@
     }
   ],
   "demoTransactions": [
-    { "what": "TODO: the user action this transaction shows", "chainId": 43113, "txHash": "" }
+    {
+      "what": "TODO: the user action this transaction shows",
+      "chainId": 43113,
+      "txHash": ""
+    }
   ],
-  "mocked": [],
-  "aiTools": "TODO: which AI tools you used and what for, or None"
+  "mocked": [
+    "tUSDC (TestUSDC): test stablecoin with a faucet, stands in for USDC",
+    "tMMF (RWAToken): test tokenized fund share; testnet self-onboarding replaces the issuer's KYC",
+    "NavOracle: the fund NAV is published by the deployer instead of a fund administrator or a Chainlink NAV feed"
+  ],
+  "aiTools": "TODO: confirm. So far: Claude Code with the Avalanche MCP server for contracts, tests, deploy scripts, frontend and docs"
 }
