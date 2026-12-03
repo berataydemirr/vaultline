@@ -2,10 +2,11 @@
   "$schema": "https://avax-defi-hackathon.vercel.app/template/hackathon.schema.json",
   "event": "defi-hackathon-2026-12",
   "project": {
-    "name": "TODO",
-    "oneLiner": "TODO: one sentence, what it does and for whom",
+    "name": "Vaultline",
+    "oneLiner": "A bank-run TL credit line on Avalanche: households pledge digital gold, money-market fund shares or AVAX and draw Turkish lira without selling their savings.",
     "tracks": [
-      "TODO: trading | lending | payments | infra | rwa | tokenization"
+      "rwa",
+      "lending"
     ]
   },
   "team": [
@@ -27,73 +28,111 @@
   "deployments": [
     {
       "name": "LendingPool",
-      "role": "ERC-4626 lender vault (vlUSDC), collateral, borrow, repay, liquidation",
+      "role": "TL credit pool: ERC-4626 treasury vault (vlTRY), multi-collateral borrowing, interest index, health factor, partial liquidation",
       "chainId": 43113,
-      "address": "0xE84AF4dC8C6a5C331Ca84645FF3369B441656575",
-      "deployTx": "0xf4725e54268482168d227f61b8965f58bb26cb9fd088a619017f80d7877382cd",
+      "address": "0x8f6337a9123548aBDF398523BEAC0F276EC8920e",
+      "deployTx": "0x22f203bcd06a192d56299caa2d8a874c4628114fd297bc467e470c5638fca11f",
+      "verified": true
+    },
+    {
+      "name": "TestTRY",
+      "role": "tTRY: test tokenized TL bank deposit lent and repaid in the pool, hourly faucet",
+      "chainId": 43113,
+      "address": "0x5cda66E4B8ec27916dC36E4f11f0b9bbB9De8064",
+      "deployTx": "0xf57bbd17d61e719df089db231fab6295a80ed71c8b44260096a74f75f2d0f880",
+      "verified": true
+    },
+    {
+      "name": "GoldToken",
+      "role": "tGOLD: permissioned digital gold, 1 token = 1 gram, minting capped by the custodian's on-chain reserve attestation",
+      "chainId": 43113,
+      "address": "0x5e8fe4eB5e71a483f42ceB0991744D9F51Dd219B",
+      "deployTx": "0xfbbcf7a717bad74dc26e867f21d8bb0932eaeabfe3b4c2eaf16225fe15211d40",
       "verified": true
     },
     {
       "name": "RWAToken",
-      "role": "tMMF: permissioned tokenized money-market fund share (test token, allowlist enforced on transfer)",
+      "role": "tPPF: permissioned money-market fund share (allowlist enforced on transfer)",
       "chainId": 43113,
-      "address": "0x1fFa8DB009f5419F69cCdc584c21924Af3D938ff",
-      "deployTx": "0x8014660c1ca2dbc862419e172ef65012bf3eb0fac80c0039790be1fb8d981d81",
+      "address": "0xE72876415FCFf2b2A1D7c2AA237DB267d3E5A5B4",
+      "deployTx": "0x0d8d92263085c9428e19a16cad90aa1070b7e8181840a0f14594679ca6debfac",
       "verified": true
     },
     {
       "name": "NavOracle",
-      "role": "Fund NAV feed, Chainlink-compatible (published by the deployer on testnet)",
+      "role": "Gold price, TL per gram, Chainlink-compatible (published by the deployer on testnet)",
       "chainId": 43113,
-      "address": "0xd9D0e1ACF1ADe33CCFD771B89b7CE85d5583C429",
-      "deployTx": "0x13de87ab31cf6b3cba39d7f14ba0b43142f3eec4dc58d66ce850b61f856e781c",
+      "address": "0x1da4329b97c399809692AEEED84b6cc6b3601834",
+      "deployTx": "0xbc9e0caa9df18810fbe1fda4703327768f38a425336027bc928576c47a7f03af",
       "verified": true
     },
     {
-      "name": "TestUSDC",
-      "role": "tUSDC: test stablecoin lent and borrowed in the pool, hourly faucet",
+      "name": "NavOracle",
+      "role": "Money-market fund NAV in TL, Chainlink-compatible (published by the deployer on testnet)",
       "chainId": 43113,
-      "address": "0xEdD00a1838e9B330aAf85A8849849d4188F07913",
-      "deployTx": "0x5d646561078a4b4be3b6a902c63c2e4844b1d96b00c8f87fdee64fc0a24bbb4b",
+      "address": "0x49E121746b481A3Aa35e127F68c5A426250Bfc3e",
+      "deployTx": "0x22361dfaf6ea8e0cb2b5f180dda9e12a8670b90aab4758a9eaf0ca55415df11d",
+      "verified": true
+    },
+    {
+      "name": "NavOracle",
+      "role": "USD/TRY rate, Chainlink-compatible (published by the deployer on testnet)",
+      "chainId": 43113,
+      "address": "0xD2e5101E6c6d0B465dd3aff81486bec002A47375",
+      "deployTx": "0x0d1b799b9bf55e1c8d2b6372e1c97277a986f37dae7f086787d7fe3502a92a6a",
+      "verified": true
+    },
+    {
+      "name": "ComposedOracle",
+      "role": "AVAX/TRY = live Chainlink AVAX/USD feed x USD/TRY; reports the older timestamp of the two",
+      "chainId": 43113,
+      "address": "0x3341FEC725AcF74FF4269299d49bBefa5fcD3199",
+      "deployTx": "0xcf1c81c0a62432a873f303e76a91144a2ce79fab80e8964ff96b9f879b577abc",
       "verified": true
     }
   ],
   "demoTransactions": [
     {
-      "what": "Borrower is onboarded: allowlisted and receives 100,000 tMMF (testnet stand-in for issuer KYC)",
+      "what": "Risk desk publishes the gold price: 6,000 TL per gram",
       "chainId": 43113,
-      "txHash": "0x0d67cd98dea59f519c0544fe065d0093a833e131b217c5880ef4342d9721b62a"
+      "txHash": "0x32b8f169db1af6154806384142808ac69849be2bfd15434760c253eb10d10d35"
     },
     {
-      "what": "Borrower posts 10,000 tMMF as collateral",
+      "what": "Customer is onboarded: KYC-allowlisted and receives 100 g of digital gold (testnet stand-in for the bank's KYC)",
       "chainId": 43113,
-      "txHash": "0x567beb7b62fc2f92f9155d0b292aa63bc47e527e770d54a3de6271a53cb05ab7"
+      "txHash": "0xe94b55801686e3cf8510b44100c5699ab94fd2f83558b5434ee84558e501b1ae"
     },
     {
-      "what": "Borrower draws 8,491.5 tUSDC against the fund shares (health factor 1.06)",
+      "what": "Customer pledges 100 g of gold as collateral",
       "chainId": 43113,
-      "txHash": "0x9b08d5dbc3fa87794c9e98bb23cccf09baa052119e91da304fbff531a04c68bb"
+      "txHash": "0x7084d9b4bb75f52f3e07ec9a950123ce2ca6ca5606972a129c165df815bd01c6"
     },
     {
-      "what": "Fund NAV drops from $1.00 to $0.90, health factor falls to 0.95",
+      "what": "Customer draws 436,500 TL against the gold (health factor 1.168)",
       "chainId": 43113,
-      "txHash": "0xe50ccc15aed92079f6a81e70692cc4c16aad7679a165682a7a6d35249e69c47f"
+      "txHash": "0x7b9e09164f93c6e26c2b5f928d7345597eb96998ee8defb087bc7493b8f10664"
     },
     {
-      "what": "Allowlisted liquidator repays part of the debt and seizes tMMF with a 3% bonus; health factor back to 0.98",
+      "what": "Gold falls 15% to 5,100 TL per gram; health factor drops to 0.993",
       "chainId": 43113,
-      "txHash": "0xc8266155c7eb2132c72ab3945a790f4b441b2a61572603603d1fd7d1c3a51d27"
+      "txHash": "0x153647bea8c29945cf885008e849ef73c21fa54185a22ee120606eb9ac9b513b"
     },
     {
-      "what": "NAV restored to $1.00",
+      "what": "Bank's allowlisted desk repays half the loan and takes gold at a 5% bonus; health factor back to 1.094",
       "chainId": 43113,
-      "txHash": "0xfa400d1b8ec1b7b5385858c1c4e95bdacf00bde11fd1f98780778838490df2c9"
+      "txHash": "0x31b5406971af315a69a73e34d4892fe8b223911e3b6d0368f0fbd5a891993e37"
+    },
+    {
+      "what": "Gold price restored to 6,000 TL per gram",
+      "chainId": 43113,
+      "txHash": "0xa103c747d698c7200e5a25988b942a2de6faf00321fa2e8b09ad925e21905248"
     }
   ],
   "mocked": [
-    "tUSDC (TestUSDC): test stablecoin with a faucet, stands in for USDC",
-    "tMMF (RWAToken): test tokenized fund share; testnet self-onboarding replaces the issuer's KYC",
-    "NavOracle: the fund NAV is published by the deployer instead of a fund administrator or a Chainlink NAV feed"
+    "tTRY (TestTRY): test token standing in for a bank's tokenized TL deposit, with a faucet",
+    "tGOLD (GoldToken): test digital gold standing in for Takasbank BiGA; the deployer acts as custodian and attests the reserve; testnet self-onboarding replaces the bank's KYC",
+    "tPPF (RWAToken): test money-market fund share; testnet self-onboarding replaces the issuer's KYC",
+    "NavOracle x3: the gold TL/gram price, the fund NAV and USD/TRY are published by the deployer instead of Chainlink XAU, the fund administrator and a market FX feed"
   ],
   "aiTools": "TODO: confirm. So far: Claude Code with the Avalanche MCP server for contracts, tests, deploy scripts, frontend and docs"
 }

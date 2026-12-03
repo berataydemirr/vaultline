@@ -1,53 +1,59 @@
 # Plan ve sistem mimarisi
 
-> Karar tarihi: 3 Aralık 2026. Bu repo, kickoff'tan (2 Aralık 19:00) sonra açılmış template fork'udur. 1 Aralık'taki hazırlık prototipi kullanılmadı ve repoya alınmadı. Fikir aynı, kod burada sıfırdan yazılıyor.
+> İlk karar: 3 Aralık 2026 sabah (tokenize fon payı kredisi). **Ürün kararı: 3 Aralık 2026 öğleden sonra, "birleşik Vaultline".** Bu repo kickoff'tan (2 Aralık 19:00) sonra açılmış template fork'udur. 1 Aralık'taki hazırlık prototipi kullanılmadı ve repoya alınmadı.
+> Uzun vadeli yol haritası: [ROADMAP.md](./ROADMAP.md).
 
-## Fikir: Vaultline (çalışma adı)
+## Fikir: Vaultline
 
-**Tokenize fon paylarına karşı stablecoin kredi hattı.** Tokenize para piyasası fonu (MMF) veya hazine bonosu payı tutan bir kurum, payı satmadan teminat gösterip stablecoin borçlanır. Kredi verenler faiz kazanır. Varlığın uyum kuralları onunla birlikte gelir: teminatı sadece allowlist'teki cüzdanlar yatırabilir, tutabilir ve likide edebilir.
+**Bankanın Avalanche üzerinde işlettiği, hane halkının birikimine karşı TL kredi hattı.** Ayşe'nin yastık altı veya bankadaki altını, para piyasası fonu payları ve AVAX'ı var. Ay sonu nakit sıkışınca bugün iki yolu var: kredi kartı borcunu döndürmek ya da altını bozdurmak. Vaultline'da birikimini rehin gösterir, TL'yi anında çeker, altını satmadan kalır. Fiyat düşüp kredi riskli hale gelirse bankanın risk masası borcun en fazla yarısını kapatıp karşılığı kadar teminatı sabit bir bonusla alır. Kalan altın Ayşe'nindir.
+
+- **TL bankanın defterinde kalır.** Kredi ödemesi tokenize TL mevduatıyla (`tTRY`) yapılır. Kripto ile ödeme yasağına (Nisan 2021) takılmaz: kripto ödeme aracı değil, AVAX sadece teminatlardan biri.
+- **Teminat izinli token'dır.** Dijital altın ve fon payı KYC allowlist'i ile birlikte gelir. Likidatör de allowlist'te olmak zorunda.
+- **Altın zincirde rezerv kanıtlı.** Custodian'ın beyan ettiği gram sayısının üstünde token basılamaz.
 
 Track'ler: `rwa` (ana), `lending`.
 
-### Neden bu fikir (puanlamaya göre)
+### Neden şimdi (doğrulanmış)
+- Takasbank'ın blokzincir tabanlı altın transfer sistemi BiGA 2019'dan beri çalışıyor, altın Darphane'de saklanıyor, Ziraat, VakıfBank, Garanti BBVA, Kuveyt Türk gibi bankalar bağlı.
+- Hazine ve Maliye Bakanlığı 2026/1 sayılı tebliği (29 Temmuz 2026) dijital kıymetli maden çerçevesini getirdi.
+- BDDK düzenlemesi altın depo hesaplarını ve fon paylarını kredi teminatı olarak sayıyor; perakende altın teminatlı kredi ise Türkiye'de niş (örneğin TEB'in kadın girişimcilere 30 bin TL'ye kadar ürünü).
+- BES teminatlı kredi 2024'te başladı: "birikime karşı kredi" düzenleyicinin kabul ettiği bir yön.
+- TBB verisi (tek kaynak): Eylül 2026'da 190.399 kişi kredi kartı borcu nedeniyle yasal takibe girdi.
+- Karşılaştırma: Hindistan'da altın teminatlı kredi pazarı ≈ ₹19 lakh crore (Mart 2026).
 
-| Kriter | Ağırlık | Bu fikir nasıl karşılıyor |
+### Puanlama kriterlerine göre
+
+| Kriter | Ağırlık | Karşılık |
 |---|---|---|
-| Technical Execution & Security | 25 | Kredi havuzu, faiz endeksi, sağlık faktörü, likidasyon. Hepsi test edilebilir ve bilinen risklere (reentrancy, oracle, first-depositor, rounding) somut cevap var |
-| Market Need & Problem | 20 | Somut kullanıcı: tokenize fon tutan ve satmadan nakit isteyen hazine yöneticisi. Avalanche'ta ~1,7 milyar $ RWA var ama DeFi TVL ~426 milyon $ |
-| Avalanche Integration | 20 | Plan A: Fuji C-Chain, gerçek Chainlink feed'i (orta-iyi puan). Plan B: issuer'ın izinli L1'i + ICTT (tam puan + L1 bonusu) |
-| Business | 10 | Borç faizinden %10 reserve factor, kodda var |
-| UI/UX | 10 | Tek sayfa: onboard, yatır, borçlan, risk masası |
-| Innovation | 5 | Uyum kuralı teminatla birlikte taşınıyor (allowlist'li likidatör) |
+| Technical Execution & Security | 25 | Kredi havuzu (ERC-4626), ölçeklenmiş borç + faiz endeksi, sağlık faktörü, kısmi likidasyon, rezerv kanıtı, bileşik oracle. 63 Foundry testi |
+| Market Need & Problem | 20 | Somut kullanıcı (Ayşe) ve somut alternatifler (kart borcu, altın bozdurma). Doğrulanmış veri, kaynaklı |
+| Avalanche Integration | 20 | Fuji C-Chain, canlı Chainlink AVAX/USD, ~1 sn finality uygulamada ölçülüp gösteriliyor. Katman C: bankanın izinli L1'i |
+| Business | 10 | Banka için yeni bir kredi ürünü: borç faizi + %10 reserve factor, kodda var |
+| UI/UX | 10 | Tek sayfa, dört rol: müşteri, hazine, risk masası, rezervler. Tx başına finality süresi ve Snowtrace linki |
+| Pitching | 10 | Ayşe hikâyesi, canlı likidasyon demosu |
 
 ## Kapsam katmanları
 
-Her katman tek başına çalışan, deploy edilmiş bir ürün bırakır. Bir sonrakine sadece öncekisi Fuji'de canlıyken geçilir.
+### Katman A: Çekirdek ✅ (3 Aralık)
+- `TestTRY` (tokenize TL mevduatı, mock, faucet), `GoldToken` (dijital altın + rezerv kanıtı, BiGA yerine mock), `RWAToken` (para piyasası fonu payı, mock)
+- `NavOracle` × 3 (altın TL/g, fon NAV, USD/TRY), `ComposedOracle` (Chainlink AVAX/USD × USD/TRY)
+- `LendingPool`: TL kredi, çoklu teminat, kinkli faiz modeli (%30 taban, %80 kullanımda %42)
+- Foundry testleri: 63 test, likidasyon senaryosu dahil
 
-### Katman A: Çekirdek (zorunlu, hedef 3 Aralık gece)
-Fuji C-Chain üzerinde:
-- `RWAToken`: allowlist'li tokenize fon payı (her transferde uyum kontrolü)
-- `NavOracle`: fon yöneticisinin yayınladığı NAV (Chainlink `AggregatorV3Interface` uyumlu)
-- `LendingPool`: kredi verenler için ERC-4626 kasa, çoklu teminat, faiz modeli, sağlık faktörü, kısmi likidasyon
-- Gerçek Chainlink AVAX/USD feed'i ile WAVAX teminatı
-- `TestUSDC`: faucet'li test stablecoin (mock, açıkça beyan edilecek)
-- Foundry testleri: para hareket ettiren her fonksiyon, başarısız yollar dahil
+### Katman B: Canlı ürün ✅ (3 Aralık)
+- Fuji'de deploy + Snowtrace doğrulaması (tüm kontratlar)
+- Demo akışı zincirde: onboard → 100 g altın rehin → 436.500 TL kredi → altın %15 düşer → likidasyon
+- Next.js frontend, Vercel'de canlı: https://vaultline-beryl.vercel.app
 
-### Katman B: Canlı ürün (zorunlu, hedef 4 Aralık öğlen)
-- Next.js + wagmi frontend, Vercel'de canlı
-- Fuji'de deploy + Snowtrace doğrulaması
-- Demo işlemleri zincirde, README 3.1/3.2 ve `hackathon.json` güncel
+### Katman C: Bankanın izinli L1'i + ICTT (stretch, L1 bonusu)
+**Karar noktası: 4 Aralık 12:00.**
+- Builder Console ile Fuji'de izinli L1 ("bank chain"), `txAllowList` ile sadece KYC'li adresler
+- Altın token L1'de basılır, ICTT ile C-Chain'e köprülenip havuzda teminat olur
+- Risk: managed testnet node'ları birkaç gün sonra kapanıyor. Jürilemeye kadar RPC açık kalmalı
 
-### Katman C: Issuer L1 + ICTT (stretch, L1 bonusu +5)
-**Karar noktası: 4 Aralık 12:00.** A ve B canlı değilse C'ye başlanmaz.
-- Builder Console ile Fuji'de izinli bir L1 ("issuer chain"): `txAllowList` ile sadece KYC'li adresler işlem yapabilir, issuer kendi validator'ını yönetir
-- Fon payı L1'de basılır; ICTT ile C-Chain'e köprülenip havuzda teminat olur
-- Demoda L1'de gerçek işlem: KYC + mint + köprüleme
-- Neden C-Chain değil: zincir seviyesinde uyum (izinsiz cüzdan L1'de hiç işlem gönderemez), issuer kontrollü validator seti, kurumsal gizlilik
-- Risk: managed testnet node'ları 3 gün sonra kapanıyor. 4 Aralık'ta kurulursa 7 Aralık'a kadar yaşar. Jürilemeye kadar RPC açık kalmalı
-
-### Katman D: Kesildi
-- eERC gizli ödemeler: gizli transfer başına ~947k gas, SDK riski, katman C ile aynı zamanı yer. Yol haritasında bırakıldı
-- Boundless ZK: zaman yok
+### Kesilenler (yol haritasında)
+- Deprem/afet modu (acil durumda faizsiz kredi): hassas konu, ana hikâye yapılmadı
+- eERC gizli bakiyeler, gerçek BiGA ve Chainlink XAU entegrasyonu
 
 ## Sistem mimarisi
 
@@ -55,59 +61,60 @@ Fuji C-Chain üzerinde:
 flowchart LR
     subgraph Browser
       UI[Next.js frontend<br/>Vercel]
-      W[Core / MetaMask]
+      W[Core / MetaMask / WalletConnect]
     end
     subgraph Fuji C-Chain
-      POOL[LendingPool<br/>ERC-4626 + borçlanma]
-      RWA[RWAToken<br/>allowlist]
-      NAV[NavOracle]
-      USDC[TestUSDC]
+      POOL[LendingPool<br/>vlTRY ERC-4626]
+      TL[TestTRY<br/>tokenize TL]
+      GOLD[GoldToken<br/>allowlist + rezerv]
+      FUND[RWAToken<br/>fon payı]
+      GO[NavOracle altın TL/g]
+      NO[NavOracle fon NAV]
+      UT[NavOracle USD/TRY]
+      CO[ComposedOracle AVAX/TRY]
       CL[Chainlink AVAX/USD]
       WAVAX[WAVAX]
     end
-    subgraph Issuer L1 - Katman C
-      RWAL1[Fon payı<br/>txAllowList]
-      HOME[ICTT TokenHome]
-    end
     UI --> W --> POOL
-    UI -. okuma .-> POOL
-    POOL --> NAV
-    POOL --> CL
-    POOL <--> RWA
-    POOL <--> USDC
+    POOL <--> TL
+    POOL <--> GOLD
+    POOL <--> FUND
     POOL <--> WAVAX
-    RWAL1 --> HOME -- ICM --> RWA
+    POOL --> GO
+    POOL --> NO
+    POOL --> CO
+    CO --> CL
+    CO --> UT
 ```
 
 ### Kontrat sorumlulukları
 
 | Kontrat | Sorumluluk | Kim çağırır |
 |---|---|---|
-| `LendingPool` | Kredi verenden tUSDC alır, pay basar (ERC-4626). Teminat tutar, borç verir, faiz biriktirir, likidasyonu yürütür | Kredi veren, borçlu, likidatör, risk admini |
-| `RWAToken` | Fon payı. `_update` içinde gönderen ve alıcının allowlist'te olmasını zorunlu kılar | Issuer (mint, allowlist), herkes (transfer, kurallar dahilinde) |
-| `NavOracle` | Fon yöneticisinin günlük NAV'ı. Havuz sadece arayüze bağlı, prodüksiyonda Chainlink NAV feed'iyle değişir | Fon yöneticisi |
-| `TestUSDC` | 6 ondalıklı test stablecoin, saatte bir faucet | Herkes |
+| `LendingPool` | Hazineden tTRY alır, vlTRY pay basar. Teminat tutar, TL kredi verir, faiz biriktirir, likidasyonu yürütür | Hazine, müşteri, risk masası, risk admini |
+| `GoldToken` | 1 token = 1 gram. Allowlist + `reserveGrams` üstünde mint yok, `backingRatio()` herkese açık | Custodian (attest), issuer (mint), müşteri |
+| `RWAToken` | Para piyasası fonu payı, her transferde allowlist kontrolü | Issuer, müşteri |
+| `NavOracle` | Chainlink arayüzlü yayıncı (altın, NAV, USD/TRY). Sadece sahibi yayınlar | Bankanın risk masası (testnet'te deployer) |
+| `ComposedOracle` | İki feed'i çarpar, eski olan zaman damgasını raporlar | Havuz okur |
+| `TestTRY` | 6 ondalıklı tokenize TL, saatte bir 100.000 TL faucet | Herkes |
 
-### Ana akış: borçlanma
-1. Borçlu onboard olur: issuer allowlist'e ekler, fon payı basılır (testnet'te `demoOnboard()` ile kendisi)
-2. `depositCollateral(tMMF, miktar)`: `RWAToken` transferi havuzun da allowlist'te olduğunu kontrol eder
-3. `borrow(miktar)`: faiz biriktirilir, ölçeklenmiş borç yazılır, teminat değeri × LTV ≥ borç kontrol edilir, tUSDC gönderilir
-4. NAV düşerse sağlık faktörü < 1 olur, allowlist'teki bir likidatör `liquidate` ile borcun en fazla %50'sini öder, teminatı %3 bonusla alır
+### Parametreler
 
-### Tasarım kararları
-- **Tek borç varlığı, çok teminat:** izole havuz değil ama risk parametreleri teminat başına (LTV, eşik, bonus, staleness, cap)
-- **Ölçeklenmiş borç + endeks (Aave/Compound deseni):** her kullanıcıyı tek tek güncellemeden faiz
-- **Oracle arayüzü sabit:** NAV ve AVAX aynı `AggregatorV3Interface` üzerinden. Mock'tan gerçeğe geçiş konfigürasyon değişikliği
-- **Uyum token'da, havuzda değil:** havuz, RWA kuralını bilmeden saygı gösterir. Gerçek DS-Token/BUIDL böyle çalışıyor
+| Teminat | LTV | Likidasyon eşiği | Bonus | Fiyat yaşı |
+|---|---|---|---|---|
+| Altın (tGOLD) | %75 | %85 | %5 | 3 gün |
+| Fon payı (tPPF) | %85 | %90 | %3 | 3 gün |
+| AVAX (WAVAX) | %50 | %65 | %10 | 3 gün |
+
+Close factor %50, reserve factor %10.
 
 ## Takvim
 
 | Zaman | Hedef |
 |---|---|
-| 3 Ara (bugün) | Fork, plan, kontratlar + testler, deploy script, frontend iskeleti |
-| 3 Ara gece | Faucet → Fuji deploy + doğrulama |
-| 4 Ara 12:00 | Frontend Vercel'de, demo işlemleri zincirde. **Katman C kararı** |
+| 3 Ara | ✅ Kontratlar, testler, Fuji deploy + doğrulama, demo tx'leri, frontend |
+| 4 Ara 12:00 | **Katman C kararı** |
 | 4 Ara 13:00 | Pre-hackathon formu (takım sayfası). Senin işin |
-| 4 Ara akşam | Feature freeze, README 8.1 risk tablosu, demo videosu |
-| 5 Ara 16:00 | `node scripts/check-submission.mjs` temiz, teslim bloğu hazır |
-| 5 Ara 16:30 | Teslim kapanır. Teslimi sen yaparsın |
+| 4 Ara akşam | Feature freeze, demo videosu (≤2,5 dk) |
+| 5 Ara 16:00 | `node scripts/check-submission.mjs` temiz |
+| 5 Ara 16:30 (13:30Z) | Teslim kapanır. Teslimi sen yaparsın |
