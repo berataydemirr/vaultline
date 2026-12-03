@@ -32,5 +32,33 @@ export const deployments = {
         "hash": "0x46090b0874338cb7ff2710985c528cf6d0fdf567493f9899195dc755741df29b"
       }
     }
+  },
+  "43113": {
+    "avaxUsdFeed": "0x5498BB86BC934c8D34FDA08E81D444153d0D06aD",
+    "chainId": 43113,
+    "deployer": "0xE845444006F3113541ba2A613d2F22ED8adF6aA1",
+    "fund": "0x1fFa8DB009f5419F69cCdc584c21924Af3D938ff",
+    "navOracle": "0xd9D0e1ACF1ADe33CCFD771B89b7CE85d5583C429",
+    "pool": "0xE84AF4dC8C6a5C331Ca84645FF3369B441656575",
+    "usdc": "0xEdD00a1838e9B330aAf85A8849849d4188F07913",
+    "wavax": "0xd00ae08403B9bbb9124bB305C09058E32C39A48c",
+    "deployTxs": {
+      "TestUSDC": {
+        "address": "0xedd00a1838e9b330aaf85a8849849d4188f07913",
+        "hash": "0x5d646561078a4b4be3b6a902c63c2e4844b1d96b00c8f87fdee64fc0a24bbb4b"
+      },
+      "RWAToken": {
+        "address": "0x1ffa8db009f5419f69ccdc584c21924af3d938ff",
+        "hash": "0x8014660c1ca2dbc862419e172ef65012bf3eb0fac80c0039790be1fb8d981d81"
+      },
+      "NavOracle": {
+        "address": "0xd9d0e1acf1ade33ccfd771b89b7ce85d5583c429",
+        "hash": "0x13de87ab31cf6b3cba39d7f14ba0b43142f3eec4dc58d66ce850b61f856e781c"
+      },
+      "LendingPool": {
+        "address": "0xe84af4dc8c6a5c331ca84645ff3369b441656575",
+        "hash": "0xf4725e54268482168d227f61b8965f58bb26cb9fd088a619017f80d7877382cd"
+      }
+    }
   }
 } as const;

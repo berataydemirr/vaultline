@@ -45,13 +45,23 @@
 
 | Network | Contract / purpose | Address | Explorer link | Verified source |
 |---|---|---|---|---|
-| TODO: Avalanche Fuji | TODO: filled after the first Fuji deploy | `0x…` | TODO | TODO |
+| Avalanche Fuji | LendingPool: ERC-4626 lender vault (vlUSDC), collateral, borrow, repay, liquidation | `0xE84AF4dC8C6a5C331Ca84645FF3369B441656575` | [Snowtrace](https://testnet.snowtrace.io/address/0xE84AF4dC8C6a5C331Ca84645FF3369B441656575) | [Yes](https://testnet.snowtrace.io/address/0xE84AF4dC8C6a5C331Ca84645FF3369B441656575/contract/43113/code) |
+| Avalanche Fuji | RWAToken: tMMF: permissioned tokenized money-market fund share (test token, allowlist enforced on transfer) | `0x1fFa8DB009f5419F69cCdc584c21924Af3D938ff` | [Snowtrace](https://testnet.snowtrace.io/address/0x1fFa8DB009f5419F69cCdc584c21924Af3D938ff) | [Yes](https://testnet.snowtrace.io/address/0x1fFa8DB009f5419F69cCdc584c21924Af3D938ff/contract/43113/code) |
+| Avalanche Fuji | NavOracle: Fund NAV feed, Chainlink-compatible (published by the deployer on testnet) | `0xd9D0e1ACF1ADe33CCFD771B89b7CE85d5583C429` | [Snowtrace](https://testnet.snowtrace.io/address/0xd9D0e1ACF1ADe33CCFD771B89b7CE85d5583C429) | [Yes](https://testnet.snowtrace.io/address/0xd9D0e1ACF1ADe33CCFD771B89b7CE85d5583C429/contract/43113/code) |
+| Avalanche Fuji | TestUSDC: tUSDC: test stablecoin lent and borrowed in the pool, hourly faucet | `0xEdD00a1838e9B330aAf85A8849849d4188F07913` | [Snowtrace](https://testnet.snowtrace.io/address/0xEdD00a1838e9B330aAf85A8849849d4188F07913) | [Yes](https://testnet.snowtrace.io/address/0xEdD00a1838e9B330aAf85A8849849d4188F07913/contract/43113/code) |
+
+Also used, not deployed by us: WAVAX `0xd00ae08403B9bbb9124bB305C09058E32C39A48c` and the Chainlink AVAX/USD feed `0x5498BB86BC934c8D34FDA08E81D444153d0D06aD` on Fuji.
 
 ### 3.2 Transactions the demo shows
 
 | What happens | Network | Explorer link |
 |---|---|---|
-| TODO: filled after the demo flow runs on Fuji | TODO | TODO |
+| Borrower is onboarded: allowlisted and receives 100,000 tMMF (testnet stand-in for issuer KYC) | Avalanche Fuji | [0x0d67cd98…](https://testnet.snowtrace.io/tx/0x0d67cd98dea59f519c0544fe065d0093a833e131b217c5880ef4342d9721b62a) |
+| Borrower posts 10,000 tMMF as collateral | Avalanche Fuji | [0x567beb7b…](https://testnet.snowtrace.io/tx/0x567beb7b62fc2f92f9155d0b292aa63bc47e527e770d54a3de6271a53cb05ab7) |
+| Borrower draws 8,491.5 tUSDC against the fund shares (health factor 1.06) | Avalanche Fuji | [0x9b08d5db…](https://testnet.snowtrace.io/tx/0x9b08d5dbc3fa87794c9e98bb23cccf09baa052119e91da304fbff531a04c68bb) |
+| Fund NAV drops from $1.00 to $0.90, health factor falls to 0.95 | Avalanche Fuji | [0xe50ccc15…](https://testnet.snowtrace.io/tx/0xe50ccc15aed92079f6a81e70692cc4c16aad7679a165682a7a6d35249e69c47f) |
+| Allowlisted liquidator repays part of the debt and seizes tMMF with a 3% bonus; health factor back to 0.98 | Avalanche Fuji | [0xc8266155…](https://testnet.snowtrace.io/tx/0xc8266155c7eb2132c72ab3945a790f4b441b2a61572603603d1fd7d1c3a51d27) |
+| NAV restored to $1.00 | Avalanche Fuji | [0xfa400d1b…](https://testnet.snowtrace.io/tx/0xfa400d1b8ec1b7b5385858c1c4e95bdacf00bde11fd1f98780778838490df2c9) |
 
 ### 3.3 Own Avalanche L1
 
