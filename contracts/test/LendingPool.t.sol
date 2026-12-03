@@ -11,13 +11,13 @@ import {AggregatorV3Interface} from "@chainlink/contracts/src/v0.8/shared/interf
 import {LendingPool} from "../src/LendingPool.sol";
 import {RWAToken} from "../src/RWAToken.sol";
 import {NavOracle} from "../src/NavOracle.sol";
-import {TestUSDC} from "../src/TestUSDC.sol";
+import {TestTRY} from "../src/TestTRY.sol";
 
 contract LendingPoolTest is Test {
     LendingPool pool;
     RWAToken fund;
     NavOracle nav;
-    TestUSDC usdc;
+    TestTRY usdc;
 
     address admin = makeAddr("admin");
     address lender = makeAddr("lender");
@@ -29,8 +29,8 @@ contract LendingPoolTest is Test {
 
     function setUp() public {
         vm.warp(1_800_000_000);
-        usdc = new TestUSDC(admin);
-        fund = new RWAToken("Tokenized Treasury MMF", "tMMF", admin);
+        usdc = new TestTRY(admin);
+        fund = new RWAToken("Tokenized Treasury MMF", "tMMF", admin, 100_000e18);
         nav = new NavOracle("tMMF / USD NAV", ONE_DOLLAR, admin);
         pool = new LendingPool(IERC20Metadata(address(usdc)), "Vaultline tUSDC", "vlUSDC", admin);
 
@@ -405,7 +405,7 @@ contract LendingPoolTest is Test {
     }
 
     function test_RiskConfig_RejectsUnsafeParameters() public {
-        TestUSDC other = new TestUSDC(admin);
+        TestTRY other = new TestTRY(admin);
         vm.startPrank(admin);
         vm.expectRevert(LendingPool.BadConfig.selector); // LTV above threshold
         pool.listCollateral(address(other), AggregatorV3Interface(address(nav)), 9_500, 9_000, 300, 1 days, 0);

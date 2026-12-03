@@ -14,8 +14,8 @@ contract RWAToken is ERC20, AccessControl {
     bytes32 public constant ISSUER_ROLE = keccak256("ISSUER_ROLE");
     bytes32 public constant COMPLIANCE_ROLE = keccak256("COMPLIANCE_ROLE");
 
-    /// @notice Shares handed out by the testnet self-onboarding flow.
-    uint256 public constant DEMO_ALLOCATION = 100_000e18;
+    /// @notice Tokens handed out by the testnet self-onboarding flow.
+    uint256 public immutable DEMO_ALLOCATION;
 
     /// @notice When true, anyone may call {demoOnboard} once. Testnet only; off by default.
     bool public demoMode;
@@ -30,7 +30,10 @@ contract RWAToken is ERC20, AccessControl {
     error DemoModeOff();
     error AlreadyOnboarded();
 
-    constructor(string memory name_, string memory symbol_, address admin) ERC20(name_, symbol_) {
+    constructor(string memory name_, string memory symbol_, address admin, uint256 demoAllocation)
+        ERC20(name_, symbol_)
+    {
+        DEMO_ALLOCATION = demoAllocation;
         _grantRole(DEFAULT_ADMIN_ROLE, admin);
         _grantRole(ISSUER_ROLE, admin);
         _grantRole(COMPLIANCE_ROLE, admin);
@@ -83,7 +86,7 @@ contract RWAToken is ERC20, AccessControl {
 
     /// @dev Mint and burn are issuer-only, so they skip the check on the zero-address side; this lets
     ///      the issuer force-redeem shares from a holder whose KYC was revoked.
-    function _update(address from, address to, uint256 value) internal override {
+    function _update(address from, address to, uint256 value) internal virtual override {
         if (from != address(0) && to != address(0) && !isAllowed[from]) revert NotAllowed(from);
         if (to != address(0) && !isAllowed[to]) revert NotAllowed(to);
         super._update(from, to, value);

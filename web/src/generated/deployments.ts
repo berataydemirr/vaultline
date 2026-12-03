@@ -2,62 +2,106 @@
 
 export const deployments = {
   "31337": {
-    "avaxUsdFeed": "0x0165878A594ca255338adfa4d48449f69242Eb8F",
+    "avaxTryOracle": "0x7969c5eD335650692Bc04293B07F5BF2e7A673C0",
+    "avaxUsdFeed": "0x2bdCC0de6bE1f7D2ee689a0342D76F52E8EFABa3",
     "chainId": 31337,
     "deployer": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
-    "fund": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
-    "navOracle": "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0",
-    "pool": "0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9",
-    "usdc": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
-    "wavax": "0x5FC8d32690cc91D4c39d9d3abcBD16989F875707",
+    "fund": "0x1291Be112d480055DaFd8a610b7d1e203891C274",
+    "gold": "0x4c5859f0F772848b2D91F1D83E2Fe57935348029",
+    "goldOracle": "0x5f3f1dBD7B74C6B46e8c44f98792A1dAf8d69154",
+    "navOracle": "0xb7278A61aa25c888815aFC32Ad3cC52fF24fE575",
+    "pool": "0x7bc06c482DEAd17c0e297aFbC32f6e63d3846650",
+    "tl": "0x809d550fca64d94Bd9F66E60752A544199cfAC3D",
+    "usdTryOracle": "0xCD8a1C3ba11CF5ECfa6267617243239504a98d90",
+    "wavax": "0x82e01223d51Eb87e16A03E24687EDF0F294da6f1",
     "deployTxs": {
-      "TestUSDC": {
-        "address": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
-        "hash": "0x6644160a847253faccab9ab10ff4aabc015b742a0f506cda5f71c3ff6225bc88"
+      "0x809d550fca64d94bd9f66e60752a544199cfac3d": {
+        "contract": "TestTRY",
+        "hash": "0xbf58ea74b03e818d4b2f1991cd5d1be0f9813a593f0a0feec6d90bc1cc1a9122"
       },
-      "RWAToken": {
-        "address": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
-        "hash": "0xd217d4a654e1f0a09c3728ebf6d9007ff701c48fc09895b0dd182cc8c1508de4"
+      "0x4c5859f0f772848b2d91f1d83e2fe57935348029": {
+        "contract": "GoldToken",
+        "hash": "0xbd0395cd780e8641541235e39469d1fbf25bb7af73b8a0ea1a8ac4cde93542fd"
       },
-      "NavOracle": {
-        "address": "0x0165878a594ca255338adfa4d48449f69242eb8f",
-        "hash": "0x351ca3885c2668c0af4136227a1da4509415f7f05f8e36679b07299690a021ba"
+      "0x1291be112d480055dafd8a610b7d1e203891c274": {
+        "contract": "RWAToken",
+        "hash": "0xca3752423b54db46ce8b4888f534bbdef26afa442daff19e9ed33aaf13b6739c"
       },
-      "LendingPool": {
-        "address": "0xcf7ed3acca5a467e9e704c703e8d87f634fb0fc9",
-        "hash": "0xb12b8e007d54ce99d2e78dbb80ffedba2ba38d0b17eaa3f954f7f150208169bb"
+      "0x5f3f1dbd7b74c6b46e8c44f98792a1daf8d69154": {
+        "contract": "NavOracle",
+        "hash": "0xa18098e9a2f85d8478cf10694c829c38cd959b7b44bd593c791c1c3728021421"
       },
-      "LocalWAVAX": {
-        "address": "0x5fc8d32690cc91d4c39d9d3abcbd16989f875707",
-        "hash": "0x46090b0874338cb7ff2710985c528cf6d0fdf567493f9899195dc755741df29b"
+      "0xb7278a61aa25c888815afc32ad3cc52ff24fe575": {
+        "contract": "NavOracle",
+        "hash": "0xa38450218f9114c346cfff8ae23513a0cb742b7e04a87362d73f9e64c5efc9f9"
+      },
+      "0xcd8a1c3ba11cf5ecfa6267617243239504a98d90": {
+        "contract": "NavOracle",
+        "hash": "0xdb305f2d54258404fed1a0df1f862e955f69e03d411a2b8c087c3945aae15bfe"
+      },
+      "0x82e01223d51eb87e16a03e24687edf0f294da6f1": {
+        "contract": "LocalWAVAX",
+        "hash": "0x37379f5d57c0e33400b2fa2a730723f25e173abd4edab5497662ec7a0b0bf0ce"
+      },
+      "0x2bdcc0de6be1f7d2ee689a0342d76f52e8efaba3": {
+        "contract": "NavOracle",
+        "hash": "0xb1a4f36bc43893f9c3045d9ae6b42dc0e650db9cebdbf2bd4f7f3951903d8148"
+      },
+      "0x7969c5ed335650692bc04293b07f5bf2e7a673c0": {
+        "contract": "ComposedOracle",
+        "hash": "0xb80ba72dcdb8e98c7d43a6ba9ada1f2b3ab9d07afcd5367e986db2055b8f0c53"
+      },
+      "0x7bc06c482dead17c0e297afbc32f6e63d3846650": {
+        "contract": "LendingPool",
+        "hash": "0x65f8c20c991407fe42be752ba51403f69a55b07880035a00d8a95a70fc974799"
       }
     }
   },
   "43113": {
+    "avaxTryOracle": "0x3341FEC725AcF74FF4269299d49bBefa5fcD3199",
     "avaxUsdFeed": "0x5498BB86BC934c8D34FDA08E81D444153d0D06aD",
     "chainId": 43113,
     "deployer": "0xE845444006F3113541ba2A613d2F22ED8adF6aA1",
-    "fund": "0x1fFa8DB009f5419F69cCdc584c21924Af3D938ff",
-    "navOracle": "0xd9D0e1ACF1ADe33CCFD771B89b7CE85d5583C429",
-    "pool": "0xE84AF4dC8C6a5C331Ca84645FF3369B441656575",
-    "usdc": "0xEdD00a1838e9B330aAf85A8849849d4188F07913",
+    "fund": "0xE72876415FCFf2b2A1D7c2AA237DB267d3E5A5B4",
+    "gold": "0x5e8fe4eB5e71a483f42ceB0991744D9F51Dd219B",
+    "goldOracle": "0x1da4329b97c399809692AEEED84b6cc6b3601834",
+    "navOracle": "0x49E121746b481A3Aa35e127F68c5A426250Bfc3e",
+    "pool": "0x8f6337a9123548aBDF398523BEAC0F276EC8920e",
+    "tl": "0x5cda66E4B8ec27916dC36E4f11f0b9bbB9De8064",
+    "usdTryOracle": "0xD2e5101E6c6d0B465dd3aff81486bec002A47375",
     "wavax": "0xd00ae08403B9bbb9124bB305C09058E32C39A48c",
     "deployTxs": {
-      "TestUSDC": {
-        "address": "0xedd00a1838e9b330aaf85a8849849d4188f07913",
-        "hash": "0x5d646561078a4b4be3b6a902c63c2e4844b1d96b00c8f87fdee64fc0a24bbb4b"
+      "0x5cda66e4b8ec27916dc36e4f11f0b9bbb9de8064": {
+        "contract": "TestTRY",
+        "hash": "0xf57bbd17d61e719df089db231fab6295a80ed71c8b44260096a74f75f2d0f880"
       },
-      "RWAToken": {
-        "address": "0x1ffa8db009f5419f69ccdc584c21924af3d938ff",
-        "hash": "0x8014660c1ca2dbc862419e172ef65012bf3eb0fac80c0039790be1fb8d981d81"
+      "0x5e8fe4eb5e71a483f42ceb0991744d9f51dd219b": {
+        "contract": "GoldToken",
+        "hash": "0xfbbcf7a717bad74dc26e867f21d8bb0932eaeabfe3b4c2eaf16225fe15211d40"
       },
-      "NavOracle": {
-        "address": "0xd9d0e1acf1ade33ccfd771b89b7ce85d5583c429",
-        "hash": "0x13de87ab31cf6b3cba39d7f14ba0b43142f3eec4dc58d66ce850b61f856e781c"
+      "0xe72876415fcff2b2a1d7c2aa237db267d3e5a5b4": {
+        "contract": "RWAToken",
+        "hash": "0x0d8d92263085c9428e19a16cad90aa1070b7e8181840a0f14594679ca6debfac"
       },
-      "LendingPool": {
-        "address": "0xe84af4dc8c6a5c331ca84645ff3369b441656575",
-        "hash": "0xf4725e54268482168d227f61b8965f58bb26cb9fd088a619017f80d7877382cd"
+      "0x1da4329b97c399809692aeeed84b6cc6b3601834": {
+        "contract": "NavOracle",
+        "hash": "0xbc9e0caa9df18810fbe1fda4703327768f38a425336027bc928576c47a7f03af"
+      },
+      "0x49e121746b481a3aa35e127f68c5a426250bfc3e": {
+        "contract": "NavOracle",
+        "hash": "0x22361dfaf6ea8e0cb2b5f180dda9e12a8670b90aab4758a9eaf0ca55415df11d"
+      },
+      "0xd2e5101e6c6d0b465dd3aff81486bec002a47375": {
+        "contract": "NavOracle",
+        "hash": "0x0d1b799b9bf55e1c8d2b6372e1c97277a986f37dae7f086787d7fe3502a92a6a"
+      },
+      "0x3341fec725acf74ff4269299d49bbefa5fcd3199": {
+        "contract": "ComposedOracle",
+        "hash": "0xcf1c81c0a62432a873f303e76a91144a2ce79fab80e8964ff96b9f879b577abc"
+      },
+      "0x8f6337a9123548abdf398523beac0f276ec8920e": {
+        "contract": "LendingPool",
+        "hash": "0x22f203bcd06a192d56299caa2d8a874c4628114fd297bc467e470c5638fca11f"
       }
     }
   }
