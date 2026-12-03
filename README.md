@@ -12,7 +12,7 @@
 | **Challenge / track** | TODO: confirm. Proposed: Real-World Assets, Lending & Yield |
 | **Short description** | Holders of tokenized money-market fund shares cannot get cash without selling. Vaultline is a lending market on Avalanche where those shares are collateral for stablecoin loans, and the issuer's allowlist still applies to every holder, including liquidators. |
 | **Repository** | https://github.com/berataydemirr/vaultline |
-| **Live demo** | TODO: Vercel URL after the first deploy |
+| **Live demo** | https://vaultline-beryl.vercel.app |
 | **Demo video** | TODO: 2.5 minutes at most |
 | **Pitch deck** | TODO: link or "N/A" |
 | **Network** | Avalanche Fuji (43113) |
